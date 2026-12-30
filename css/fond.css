@@ -1,0 +1,15 @@
+/* Fond du site : celui de la toute première version. Violet presque noir et trois lueurs, sur toutes les pages.
+   La branche et les pétales sont en 3D (js/scene3d.js). À charger après css/planete.css.
+   --sol : la planète de l'accueil. */
+body{--bg:#0c091a;--sol:#21153f;--panel:#17102a;--raised:#33235a;--line:#3b2c5c;--muted:#bbaed0;background:var(--bg)}
+.nav{background:#100b20d9;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff14}
+
+.lueurs{position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 76% 10%,#45227b66,transparent 43%),radial-gradient(ellipse at 12% 42%,#45206b33,transparent 40%),radial-gradient(ellipse at 80% 86%,#31165c44,transparent 38%)}
+
+/* Le ciel est le même partout : de l'horizon, il ne reste qu'un trait où se pose le tee. */
+.horizon{background:none}
+.horizon i{background:none;border-top:1px solid #ffffff1c}
+/* Titre : blanc puis dégradé lilas-rose, comme dans la première version. */
+.planete h1{color:#fbf4ff}
+.planete h1 span+span{background:linear-gradient(100deg,#b88cff,#cda0ff 45%,#f3a8e6);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em;margin-right:-.06em}
+.astre::before{box-shadow:0 -1px 0 #ffffff1c}

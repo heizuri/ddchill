@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDChill, version 3 : le tee vedette</title>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap"><link rel="stylesheet" href="commun.css">
+<style>
+body{--tete:transparent}
+.tete{position:absolute}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main section{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;padding:100px clamp(20px,8vw,130px)}
+main section:nth-of-type(even){justify-content:flex-end}
+section>div{width:min(460px,42vw);opacity:0;filter:blur(10px);translate:0 24px;transition:opacity .6s,filter .6s,translate .6s var(--doux)}
+.vu>div,.calme section>div{opacity:1;filter:none;translate:0}
+h1{font-size:clamp(72px,12vw,190px);font-weight:750;letter-spacing:-.055em;line-height:.85}
+h2{font-size:clamp(50px,8vw,120px)}
+p{margin-top:18px;font-size:18px;color:#dcdaee;max-width:36ch}
+.compteurs{margin-top:10px;color:#dcdaee}
+.liste{display:grid;gap:26px}.liste h3{font-size:clamp(24px,3vw,36px)}.liste p{margin-top:6px}
+main section.fin:nth-of-type(n){align-items:flex-end;justify-content:center;text-align:center;padding-bottom:110px}.fin>div{width:auto}
+.fin .boutons{justify-content:center}.fin .bouton,.fin .bouton:hover{background:#fff;color:#0b0a24}
+@media(max-width:760px){main section,main section:nth-of-type(even){align-items:flex-end;justify-content:flex-start;padding:24px 20px 90px}section>div{width:100%}p{font-size:16px;margin-top:10px}main section.fin:nth-of-type(n){justify-content:center;padding-bottom:90px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main>
+<section><div><h1>DDChill</h1><p>Un espace dédié aux passionnés de DDRaceNetwork, dans une ambiance détendue.</p><p class="compteurs"></p><div class="boutons"><a class="bouton" href="https://discord.gg/ddchill">Rejoindre le Discord</a></div></div></section>
+<section><div><h2>Joue.</h2><p>Des sessions pour découvrir des maps, jouer ensemble et progresser en équipe.</p></div></section>
+<section><div><h2>Coopère.</h2><p>Des challenges communautaires pour essayer de nouveaux parcours et partager tes réussites.</p></div></section>
+<section><div><h2>Chill.</h2><p>Un moment en vocal pour discuter, échanger autour du jeu et rencontrer d'autres joueurs.</p></div></section>
+<section><div class="liste"><div><h3>Heizuri et Shengai</h3><p>Fondateurs du serveur Discord et de la team DDChill.</p></div><div><h3>Nova Client</h3><p>Notre partenaire : un client DDNet avec de nombreuses options d'input.</p><div class="boutons"><a class="bouton second" href="https://discord.gg/63gK7bT6c">Discord Nova Client</a></div></div></div></section>
+<section class="fin"><div><h2>On t'attend.</h2><div class="boutons"><a class="bouton" href="https://discord.gg/ddchill">Rejoindre le Discord</a></div></div></section>
+</main>
+<script src="commun.js"></script>
+<script>
+const vus=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting&&e.target.classList.add('vu')),{threshold:.3});
+document.querySelectorAll('main section').forEach(s=>vus.observe(s));
+</script>
+<script type="module">
+import {T,charger,lumieres} from './tee.js';
+// Une pose par section. x et y : part du demi-écran. amis : 0 cachés, 1 à côté du renard. pas : il court.
+const POSES=[
+  {x:.45, y:-.02,taille:1.25,rx:.1, ry:-.35,fond:'#0b0a24',visage:'Eyes',  amis:0,pas:0},
+  {x:-.45,y:-.02,taille:1.1, rx:.1, ry:1.0, fond:'#241036',visage:'Happy', amis:0,pas:1},
+  {x:.42, y:-.05,taille:.7, rx:.1, ry:-.3, fond:'#0a2a25',visage:'Happy', amis:1,pas:0},
+  {x:-.52,y:-.22,taille:2.1, rx:-.05,ry:.4, fond:'#1b1922',visage:'Wink',amis:0,pas:0},
+  {x:.45, y:0,   taille:1.15,rx:.1, ry:5.9, fond:'#0f0d33',visage:'Eyes',  amis:0,pas:0},
+  {x:0,   y:.24, taille:.95, rx:.1, ry:6.283,fond:'#7a1360',visage:'Happy',amis:1,pas:0}
+];
+const [renard,ours,gris]=await Promise.all(['renard','ours','renard-gris'].map(charger));
+const rendu=new T.WebGLRenderer({antialias:true});document.body.prepend(rendu.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1,.1,60),D=10;camera.position.z=D;lumieres(scene);
+for(const t of [renard,ours,gris])scene.add(t.groupe);
+const fond=new T.Color(),autre=new T.Color();scene.background=fond;
+const souris={x:0,y:0};addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){souris.x=e.clientX/innerWidth*2-1;souris.y=e.clientY/innerHeight*2-1;}},{passive:true});
+function taille(){rendu.setPixelRatio(Math.min(devicePixelRatio,2));rendu.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+const sections=[...document.querySelectorAll('main section')];
+// Position dans l'histoire : 0 à 5, selon la section au milieu de l'écran (leurs hauteurs peuvent varier).
+function avancee(){for(let i=0;i<sections.length-1;i++){const r=sections[i].getBoundingClientRect();if(r.bottom>0)return i+borne(-r.top/r.height);}return sections.length-1;}
+let doux=avancee(),avant=0,sx=0,sy=0,bond=-9,clicVisage=0;
+addEventListener('click',e=>{if(!e.target.closest('a,button')){bond=performance.now()/1000;clicVisage=bond+1.6;}});
+function image(ms){
+  requestAnimationFrame(image);
+  const t=ms/1000,dt=Math.min((ms-avant)/1000,.05);avant=ms;
+  doux=calme?Math.round(avancee()):mix(doux,avancee(),1-Math.exp(-dt*6));
+  const i=Math.min(POSES.length-2,Math.floor(doux)),k=lisse(part(doux-i,.12,.88)),p=POSES[i],q=POSES[i+1],proche=k<.5?p:q;
+  const dH=Math.tan(Math.PI/12)*D,dL=dH*camera.aspect,mobile=camera.aspect<.9,e=mobile?.62:1;
+  sx+=(souris.x-sx)*Math.min(1,dt*5);sy+=(souris.y-sy)*Math.min(1,dt*5);
+  const g=mix(p.taille,q.taille,k)*e,amis=mix(p.amis,q.amis,k),pas=calme?0:mix(p.pas,q.pas,k),a=t-bond,saut=!calme&&a<.6?Math.sin(a/.6*Math.PI)*.5:0;
+  const X=(mobile?0:mix(p.x,q.x,k))*dL,Y=(mobile?.34+Math.min(0,mix(p.y,q.y,k))*.3:mix(p.y,q.y,k))*dH;
+  const vie=calme?0:1;
+  const poser=(tee,x,y,s,ry,d)=>{
+    tee.groupe.position.set(x,y+saut*s+Math.abs(Math.sin(t*9))*.12*pas*vie,0);
+    tee.groupe.scale.set(s*(1-Math.sin(t*1.9+d)*.012*vie),s*(1+Math.sin(t*1.9+d)*.012*vie),s);
+    tee.modele.rotation.set(mix(p.rx,q.rx,k)+sy*.14,ry+sx*.35,Math.sin(t*9)*.06*pas);
+    tee.marcher(t*9+d,pas);tee.cligner(t+d);tee.visage(t<clicVisage?'Surprise':proche.visage);
+  };
+  poser(renard,X,Y,g,mix(p.ry,q.ry,k),0);
+  const ecart=2.05*g*(mobile?.86:1),loin=dL*2+3;
+  poser(ours,X+mix(loin,ecart,amis),Y-.12*g,g*.86,-.35,1.3);poser(gris,X-mix(loin,ecart,amis),Y-.12*g,g*.86,.35,2.6);
+  ours.groupe.visible=gris.groupe.visible=amis>.02;
+  fond.set(p.fond).lerp(autre.set(q.fond),k);
+  rendu.render(scene,camera);
+}
+taille();addEventListener('resize',taille);requestAnimationFrame(image);
+</script>
+</body></html>

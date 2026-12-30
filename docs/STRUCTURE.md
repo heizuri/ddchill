@@ -1,10 +1,13 @@
-# Organisation du projet
+# Organisation du code
 
-- `index.html` : page principale
-- `css/` : feuilles de styles
-- `js/` : scripts JavaScript
-- `assets/` : images, vidéos et ressources locales
-- `docs/` : documentation
-- `vercel.json` : configuration du proxy RavenKoG
+## Fichiers principaux
 
-Ajouter chaque nouvelle fonctionnalité dans son propre fichier JavaScript sous `js/`.
+- `index.html` contient la structure HTML.
+- `css/team.css` contient les styles spécifiques à la page équipe.
+- `js/kog-stats.js` affiche la page joueur RavenKoG.
+- `js/discord-auth.js` gère la connexion Discord.
+- `js/team.js` gère l’affichage de l’équipe.
+
+Les nouvelles fonctionnalités doivent être créées dans un fichier séparé dans `js/` puis chargées depuis `index.html`.
+
+Les nouvelles images et vidéos doivent être placées dans `assets/`.

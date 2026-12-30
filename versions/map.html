@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDChill, version 2 : la map</title>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap"><link rel="stylesheet" href="commun.css">
+<style>
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.scene{position:relative}.fixe{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
+#intro{height:260vh}
+.mot{position:absolute;left:0;right:0;top:46%;translate:0 -50%;display:flex;justify-content:center;font-size:clamp(82px,23vw,400px);font-weight:750;line-height:.8;letter-spacing:-.05em}
+.mot .i{padding:0 .035em}
+.bas{position:absolute;inset:auto 0 clamp(80px,12svh,120px);text-align:center;padding:0 20px}
+.bas p:first-child{font-size:clamp(20px,2.4vw,28px)}
+.bas .boutons{justify-content:center;margin-top:18px}
+.chaine{position:absolute;left:0;top:0;width:12px;height:0;transform-origin:50% 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='26'%3E%3Crect x='2' y='1.5' width='8' height='15' rx='4' fill='none' stroke='%23c9c7dd' stroke-width='2.4'/%3E%3Cpath d='M6 14v12' stroke='%238a88a8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") bottom/12px 26px repeat-y}
+.monde{position:absolute;inset:0 auto 0 0;will-change:transform}
+.sol,.gel,.accroche,.ligne,.texte{position:absolute}
+/* Blocs façon éditeur de map : cases de 48 px, bord supérieur net. */
+.sol{background:linear-gradient(#0b0a2433 2px,transparent 2px) 0 0/48px 48px,linear-gradient(90deg,#0b0a2433 2px,transparent 2px) 0 0/48px 48px,#2b2959;border-top:6px solid #5b57a5;border-radius:10px 10px 0 0}
+.gel{background:radial-gradient(circle,#bfe3ff66 0 3px,transparent 4px) 0 0/24px 24px,#1d3f66}
+.accroche{width:96px;height:48px;border-radius:0 0 10px 10px;background:#5b57a5}
+.ligne{width:48px;background:conic-gradient(#f3f2fa 25%,#0b0a24 0 50%,#f3f2fa 0 75%,#0b0a24 0) 0 0/24px 24px;opacity:.9}
+.texte{width:min(440px,82vw)}
+.texte h2{font-size:clamp(34px,5vw,66px);margin-bottom:14px}
+.texte p{color:#cfcde4;font-size:17px;max-width:38ch}
+.temps{position:absolute;right:clamp(16px,4vw,48px);top:88px;font-size:clamp(22px,3vw,34px);font-weight:600;font-variant-numeric:tabular-nums;z-index:2}
+.fin{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:120px 20px 0;gap:20px}
+.fin h2{font-size:clamp(52px,11vw,170px)}
+@media(max-width:760px){.temps{top:104px}}
+.calme .scene{height:auto!important}.calme .fixe{position:relative}.calme #map .fixe{height:auto;min-height:0;padding:100px 20px 0}
+.calme .monde{position:static;width:auto!important;display:grid;gap:44px}.calme .texte{position:static}
+.calme :is(.sol,.gel,.accroche,.ligne,.temps,.chaine){display:none}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main>
+<section class="scene" id="intro"><div class="fixe">
+  <div class="chaine" id="chaineIntro"></div>
+  <h1 class="mot" aria-label="DDChill"><span aria-hidden="true">DDCh</span><span class="i" id="lettre" aria-hidden="true">ı</span><span aria-hidden="true">ll</span></h1>
+  <div class="bas"><p>Joue. Coopère. Chill.</p><p class="compteurs"></p><div class="boutons"><a class="bouton" href="https://discord.gg/ddchill">Rejoindre le Discord</a></div></div>
+</div></section>
+<section class="scene" id="map"><div class="fixe">
+  <div class="temps" id="temps" aria-hidden="true">00:00.00</div>
+  <div class="monde" id="monde">
+    <div class="chaine" id="chaineMap"></div>
+    <div class="texte"><h2>Prêt ? Cours.</h2><p>DDChill, c'est un espace dédié aux passionnés de DDRaceNetwork. Fais défiler pour avancer dans la map.</p></div>
+    <div class="texte"><h2>Sessions DDNet</h2><p>Des moments pour découvrir des maps, jouer ensemble et progresser en équipe.</p></div>
+    <div class="texte"><h2>Challenges</h2><p>Des défis communautaires pour essayer de nouveaux parcours et partager tes réussites.</p></div>
+    <div class="texte"><h2>Chill & vocal</h2><p>Un moment pour discuter, échanger autour du jeu et rencontrer d'autres joueurs.</p></div>
+  </div>
+</div></section>
+<section class="fin"><h2>Map terminée.</h2><p>La suite se passe avec les autres, sur Discord.</p><a class="bouton" href="https://discord.gg/ddchill">Rejoindre DDChill</a></section>
+<section class="bloc"><h2>Les fondateurs</h2><div class="noms"><span>Heizuri</span><span>Shengai</span></div></section>
+<section class="bloc"><h2>Partenaire : Nova Client</h2><p>Un client DDNet proposant de nombreuses options d'input personnalisables.</p><div class="boutons"><a class="bouton second" href="https://discord.gg/63gK7bT6c">Discord Nova Client</a></div></section>
+</main><footer class="pied">DDChill, communauté DDRaceNetwork</footer>
+<script src="commun.js"></script>
+<script type="module">
+import {T,charger,lumieres} from './tee.js';
+const $=id=>document.getElementById(id),monde=$('monde'),textes=[...monde.querySelectorAll('.texte')];
+let vw,vh,W,solY,trous=[],plafond;
+function bloc(classe,x,y,w,h){const d=document.createElement('div');d.className=classe;Object.assign(d.style,{left:x+'px',top:y+'px',width:w?w+'px':'',height:h?h+'px':''});d.dataset.map='';monde.prepend(d);}
+
+// La map : quatre plateformes séparées par du gel, un bloc d'accroche au-dessus de chaque trou.
+function construire(){
+  vw=document.documentElement.clientWidth;vh=document.querySelector('.fixe').offsetHeight;
+  monde.querySelectorAll('[data-map]').forEach(e=>e.remove());if(calme)return;
+  const long=Math.max(vw*.95,430),trou=Math.min(Math.max(vw*.3,190),380);solY=Math.round(vh*.72);plafond=vw<=760?92:68;trous=[];
+  let x=0;
+  textes.forEach((t,i)=>{
+    const l=(i===3?vw*(vw<=760?1.95:1.4):i===0?long*1.05:long);
+    bloc('sol',x,solY,l,vh-solY);
+    t.style.left=x+(i?vw*.08:vw*.12)+'px';t.style.top=Math.max(plafond+60,vh*.2)+'px';
+    if(i===0)bloc('ligne',vw*.5,plafond,0,solY-plafond);
+    x+=l;
+    if(i<3){bloc('gel',x-6,vh*.9,trou+12,vh*.1);bloc('accroche',x+trou/2-48,plafond,0,0);trous.push([x,x+trou]);x+=trou;}
+  });
+  W=x;bloc('ligne',W-vw*.86,plafond,0,solY-plafond);
+  monde.style.width=W+'px';$('map').style.height=W-vw+vh+'px';
+}
+const avance=el=>{const r=el.getBoundingClientRect();return {p:borne(-r.top/(r.height-vh||1)),haut:r.top,vu:r.top<vh&&r.bottom>0};};
+function tendre(el,x1,y1,x2,y2){const d=Math.hypot(x2-x1,y2-y1);el.style.height=Math.max(0,d)+'px';el.style.transform=`translate(${x1-6}px,${y1}px) rotate(${-Math.atan2(x2-x1,y2-y1)}rad)`;}
+
+construire();
+const tee=await charger('renard');
+const rendu=new T.WebGLRenderer({alpha:true,antialias:true});document.body.append(rendu.domElement);
+const scene=new T.Scene(),camera=new T.OrthographicCamera(0,1,0,1,-2000,2000);lumieres(scene);scene.add(tee.groupe);
+function taille(){construire();rendu.setPixelRatio(Math.min(devicePixelRatio,2));rendu.setSize(innerWidth,innerHeight,false);camera.right=innerWidth;camera.bottom=-innerHeight;camera.updateProjectionMatrix();}
+let doux=scrollY,avant=0,pas=0,force=0,angle=0;
+const place=(x,y,t)=>{tee.groupe.position.set(x,-y,0);tee.groupe.scale.setScalar(t/2.2);};
+function image(ms){
+  requestAnimationFrame(image);
+  const t=ms/1000,dt=Math.min((ms-avant)/1000,.05);avant=ms;
+  const vieux=doux;doux=calme?scrollY:doux+(scrollY-doux)*(1-Math.exp(-dt*9));if(Math.abs(scrollY-doux)<.2)doux=scrollY;
+  const retard=calme?0:scrollY-doux,vitesse=Math.abs(doux-vieux)/Math.max(dt,.001);
+  tee.groupe.visible=false;tee.cligner(t);
+  const intro=avance($('intro')),map=avance($('map'));
+  if(intro.vu&&(intro.p<1||intro.haut>-vh*1.7)){
+    // Le tee est le point du « i ». Le grappin l'attrape et l'emporte.
+    const l=$('lettre').getBoundingClientRect(),corps=parseFloat(getComputedStyle($('lettre')).fontSize),g=corps*.31;
+    const p=calme?0:borne(intro.p-retard/(vh*1.6)),descend=lisse(part(p,.04,.34)),monte=part(p,.4,.95)**1.6;
+    const x=l.left+l.width/2,y0=l.bottom-corps*.785,y=mix(y0,-g*2,monte),balance=Math.sin(t*2.4)*.09*part(p,.4,.5);
+    const X=x+Math.sin(balance)*y*.5;
+    place(X,y,g);tee.groupe.visible=true;tee.modele.rotation.set(.1,Math.sin(t*.7)*.25,balance);
+    tee.visage(p>.34?(p>.6?'Happy':'Surprise'):'Eyes');tee.marcher(t*9,part(p,.4,.5)*.7);
+    tendre($('chaineIntro'),x,0,X,Math.max(0,(y-g*.35)*descend));$('chaineIntro').style.opacity=descend>0?1:0;
+  }
+  if(!calme&&map.haut<vh){
+    const p=borne((-map.haut-retard)/(W-vw)),cam=p*(W-vw),X=cam+vw*.28,g=vw<=760?84:128,pied=solY-g*.46;
+    monde.style.transform=`translateX(${-cam}px)`;
+    let y=pied,chaine=0,vol=0;
+    for(const [a,b] of trous){const u=(X-a+g*.3)/(b-a+g*.6);if(u>0&&u<1){vol=1;y=pied-Math.sin(u*Math.PI)*vh*.13;if(u>.08&&u<.92){chaine=1;tendre($('chaineMap'),(a+b)/2,plafond+48,X,y-g*.3);}}}
+    $('chaineMap').style.opacity=chaine;
+    const chute=lisse(borne(1-map.haut/(vh*.55)));y=mix(-g,y,chute); // il arrive par le haut
+    force+=(Math.min(1,vitesse/220)-force)*Math.min(1,dt*10);pas+=(doux-vieux)/g*4.2;
+    const sens=doux>=vieux-.01?1:-1,vise=force>.08?1.05*sens:.25;angle+=(vise-angle)*Math.min(1,dt*8);
+    const fini=X>W-vw*.86;
+    if(map.haut>-(W-vw)-vh){place(vw*.28,y+(map.haut<-(W-vw)?map.haut+(W-vw):0),g);tee.groupe.visible=true;}
+    tee.modele.rotation.set(.1,angle,vol?-.18*sens:Math.sin(pas)*.06*force);
+    tee.marcher(vol?t*12:pas,vol?.6:force);
+    tee.visage(fini?'Happy':vol?'Surprise':'Eyes');
+    const c=Math.round(p*6400);$('temps').textContent=`${String(Math.floor(c/6000)).padStart(2,'0')}:${String(Math.floor(c/100)%60).padStart(2,'0')}.${String(c%100).padStart(2,'0')}`;
+    $('temps').style.color=fini?'var(--clair)':'';
+  }
+  rendu.render(scene,camera);
+}
+await document.fonts.ready;taille();addEventListener('resize',taille);requestAnimationFrame(image);
+</script>
+</body></html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDChill, version 1 : la planète</title>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap"><link rel="stylesheet" href="commun.css">
+<style>
+@property --ciel{syntax:"<color>";inherits:true;initial-value:#0b0a24}
+@property --sol{syntax:"<color>";inherits:true;initial-value:#24215a}
+body{background:var(--ciel);--tete:transparent;transition:--ciel .9s,--sol .9s}
+.tete{position:absolute}
+.scene{--r:max(100vw,620px);--w:clamp(190px,25vw,380px);--tour:0;position:relative;height:100svh;min-height:660px;max-height:1000px;overflow:hidden;touch-action:pan-y}
+.scene h1{position:absolute;inset:clamp(96px,13svh,140px) 0 auto;text-align:center;font-size:clamp(76px,21vw,330px);font-weight:750;line-height:.8;letter-spacing:-.06em;color:var(--sol)}
+.roue,.sol{position:absolute;left:50%;top:43%;width:calc(var(--r)*2);height:calc(var(--r)*2);margin-left:calc(var(--r)*-1);border-radius:50%;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.sol{transform:rotate(calc(var(--tour)*-20deg))}
+/* Le bord de la planète passe sous les pieds des tees. */
+.sol::before{content:"";position:absolute;inset:calc(var(--w)*.335);border-radius:50%;background:var(--sol)}
+.sol svg{position:absolute;inset:calc(var(--w)*.335);overflow:visible;transform:rotate(calc(var(--tour)*10deg));transition:inherit}
+.sol text{font-size:25px;font-weight:600;letter-spacing:1px;fill:#fff;opacity:.34}
+.roue{transform:rotate(calc(var(--tour)*-20deg));pointer-events:none}
+.place{position:absolute;left:50%;top:50%;width:var(--w);transform:translate(-50%,-50%) rotate(calc(var(--i)*20deg)) translateY(calc(var(--r)*-1))}
+.place button{display:grid;width:100%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;border-radius:40px;animation:respire 2.6s ease-in-out calc(var(--i)*-.7s) infinite alternate;transform-origin:50% 84%}
+.place img{grid-area:1/1;width:100%;height:auto;display:block}
+.place .content{opacity:0}.place.ici .content{opacity:1}.place.ici .calme-visage{opacity:0}
+.place.saute button{animation:saut .6s var(--doux)}
+@keyframes respire{to{transform:scale(1.015,.975)}}
+@keyframes saut{0%,100%{transform:none}15%{transform:scale(1.08,.9)}50%{transform:translateY(-16%) scale(.97,1.04)}}
+.fiche{position:absolute;inset:auto 0 clamp(74px,9svh,96px);display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,56px);padding:0 16px}
+.fiche>div{width:min(430px,62vw);text-align:center}
+.fiche h2{font-size:clamp(30px,4.4vw,54px)}
+.fiche p{margin:8px auto 18px;color:#e2e0f2;min-height:3.2em}
+.fleche{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;cursor:pointer;transition:background .2s}
+.fleche:hover{background:#ffffff38}.fleche svg{width:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.scene h1{inset:128px 0 auto}.fleche{width:44px;height:44px}.fiche p{font-size:15px;min-height:4.8em}}
+</style></head>
+<body>
+<main>
+<section class="scene" id="scene" aria-label="Les catégories">
+  <h1>DDChill</h1>
+  <div class="sol" aria-hidden="true"><svg viewBox="0 0 2000 2000"><path id="arc" fill="none" d="M1000 42a958 958 0 1 1-.1 0"/><text><textPath href="#arc" id="mots" textLength="6015"></textPath></text></svg></div>
+  <div class="roue" id="roue"></div>
+  <div class="fiche"><button class="fleche" id="avant" aria-label="Catégorie précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2 id="nom" aria-live="polite"></h2><p id="texte"></p><a class="bouton" id="lien">Ouvrir</a></div><button class="fleche" id="apres" aria-label="Catégorie suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+<section class="bloc"><h2>Joue. Coopère. Chill.</h2><p>Un espace dédié aux passionnés de DDRaceNetwork. Retrouve la communauté, partage tes runs et profite d'une ambiance détendue.</p><p class="compteurs" style="margin-top:14px"></p></section>
+<section class="bloc"><h2>Le programme</h2><p>Les dates sont annoncées sur Discord.</p><div class="trois"><div><h3>Sessions DDNet</h3><p>Des moments pour découvrir des maps, jouer ensemble et progresser en équipe.</p></div><div><h3>Challenges</h3><p>Des défis communautaires pour essayer de nouveaux parcours et partager tes réussites.</p></div><div><h3>Chill & vocal</h3><p>Un moment pour discuter, échanger autour du jeu et rencontrer d'autres joueurs.</p></div></div></section>
+<section class="bloc"><h2>Les fondateurs</h2><div class="noms"><span>Heizuri</span><span>Shengai</span></div></section>
+<section class="bloc"><h2>Partenaire : Nova Client</h2><p>Un client DDNet proposant de nombreuses options d'input personnalisables.</p><div class="boutons"><a class="bouton second" href="https://discord.gg/63gK7bT6c">Discord Nova Client</a></div></section>
+</main><footer class="pied">DDChill, communauté DDRaceNetwork</footer>
+<script src="commun.js"></script>
+<script>
+// Chaque tee présente une catégorie : la roue sert de menu.
+const PAGES=[
+  {tee:'renard',nom:'Stats KoG',texte:'Tape ton pseudo et retrouve tes points, tes maps terminées et tes difficultés.',lien:'/#kogStats',ciel:'#0b0a24',sol:'#24215a'},
+  {tee:'ours',nom:'Joueurs',texte:'La liste des membres de DDChill. Ajoute ton profil pour y apparaître.',lien:'/#joueurs',ciel:'#071c18',sol:'#12463a'},
+  {tee:'renard-gris',nom:'Événements',texte:'Sessions, challenges et soirées vocal. Propose aussi ta propre idée.',lien:'/#events',ciel:'#17151d',sol:'#3a3646'}
+];
+const PLACES=18,$=id=>document.getElementById(id),places=[];let tour=0;
+for(let i=0;i<PLACES;i++){
+  const p=PAGES[i%3],d=document.createElement('div');d.className='place';d.style.setProperty('--i',i);
+  d.innerHTML=`<button tabindex="-1" aria-hidden="true"><img class="calme-visage" src="img/${p.tee}.webp" alt="" width="640" height="640" draggable="false"><img class="content" src="img/${p.tee}-happy.webp" alt="" width="640" height="640" draggable="false"></button>`;
+  d.firstChild.onclick=()=>{
+    if(bouge)return; // c'était un glissement
+    const ici=((tour%PLACES)+PLACES)%PLACES,ecart=((i-ici+PLACES/2+PLACES)%PLACES)-PLACES/2;
+    if(ecart)aller(ecart);else{d.classList.remove('saute');void d.offsetWidth;d.classList.add('saute');}
+  };
+  d.addEventListener('animationend',()=>d.classList.remove('saute'));
+  $('roue').append(d);places.push(d);
+}
+$('mots').textContent='JOUE  •  COOPÈRE  •  CHILL  •  '.replaceAll('  ','\u00a0\u00a0').repeat(12);
+function aller(n){
+  tour+=n;const i=((tour%PLACES)+PLACES)%PLACES,p=PAGES[i%3];
+  $('scene').style.setProperty('--tour',tour);
+  document.body.style.setProperty('--ciel',p.ciel);document.body.style.setProperty('--sol',p.sol);
+  places.forEach((d,k)=>d.classList.toggle('ici',k===i));
+  $('nom').textContent=p.nom;$('texte').textContent=p.texte;$('lien').href=p.lien;$('lien').setAttribute('aria-label','Ouvrir '+p.nom);
+}
+$('avant').onclick=()=>aller(-1);$('apres').onclick=()=>aller(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')aller(1);if(e.key==='ArrowLeft')aller(-1);});
+let x0=null,bouge=false;
+$('scene').addEventListener('pointerdown',e=>{x0=e.clientX;bouge=false;});
+addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>45){bouge=true;aller(e.clientX<x0?1:-1);}x0=null;});
+addEventListener('pointercancel',()=>x0=null);
+aller(0);
+</script>
+</body></html>

@@ -1,5 +1,4 @@
 {
-  "rewrites": [
-    { "source": "/api/raven/:path*", "destination": "https://ravenkog.com/api/:path*" }
-  ]
+  "cleanUrls": true,
+  "rewrites": []
 }

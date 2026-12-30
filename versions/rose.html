@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDChill, version 5 : l'aplat rose</title>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..900&display=swap"><link rel="stylesheet" href="commun.css">
+<style>
+:root{--encre:#0b0a24;--gris:#0b0a24;--tete:transparent;--page:#f06cc9}
+body{background:var(--page);overflow-x:clip}
+:focus-visible{outline-color:#0b0a24}
+.bouton,.bouton:hover{background:#0b0a24}.bouton:hover{background:#2b2959}
+.tete{position:absolute}
+.hero{position:relative;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden}
+.hero>*{grid-area:1/1}
+.titre{font-size:clamp(88px,26.5vw,460px);font-weight:900;line-height:.8;letter-spacing:-.065em;white-space:nowrap}
+.devant span{color:transparent}
+.tee{position:relative;width:clamp(138px,33vw,520px);display:grid;cursor:pointer;border:0;background:none;padding:0;border-radius:40px;animation:flotte 4.5s ease-in-out infinite alternate}
+.tee img{grid-area:1/1;width:100%;height:auto}.tee .rit{opacity:0}
+.tee:is(:hover,:focus-visible) .rit{opacity:1}.tee:is(:hover,:focus-visible) .yeux{opacity:0}
+.devant{pointer-events:none}
+@keyframes flotte{from{transform:rotate(-6deg)}to{transform:rotate(4deg) translateY(-12px)}}
+/* Le grappin : un trait à la main qui se trace d'un bout à l'autre. */
+.trait{width:100%;height:100%;fill:none;stroke:#0b0a24;stroke-width:13;stroke-linecap:round;stroke-dasharray:1;animation:trace 1.3s .25s cubic-bezier(.65,0,.35,1) both;pointer-events:none}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.bas{place-self:end stretch;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;padding:0 clamp(20px,4vw,48px) 76px;font-size:18px;font-weight:500;pointer-events:none}
+.bas>*{pointer-events:auto}.bas p{max-width:30ch;line-height:1.4}
+.mots{padding:40px clamp(20px,4vw,48px) 20px;font-size:clamp(30px,5.6vw,92px);font-weight:750;letter-spacing:-.045em;line-height:1.02;max-width:17ch}
+.grille{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,48px);padding:50px clamp(16px,4vw,48px) 80px;isolation:isolate}
+.grille button{border:0;background:none;font:650 clamp(17px,2vw,26px)/1.2 Rubik,sans-serif;letter-spacing:-.02em;color:inherit;cursor:pointer;padding:14px 8px}
+.grille img{width:min(250px,86%);height:auto;display:block;margin:0 auto 10px;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.forme{position:absolute;left:0;top:0;z-index:-1;opacity:0;transition:transform .5s var(--doux),width .5s var(--doux),height .5s var(--doux),background .3s,border-radius .5s,opacity .25s}
+@media(hover:hover){.grille button:hover img{transform:scale(1.08) rotate(-4deg)}}
+.grille button:focus-visible img{transform:scale(1.08) rotate(-4deg)}
+.projet{min-height:100svh;padding:110px clamp(20px,4vw,48px) 100px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:30px}
+.projet h1{font-size:clamp(50px,9.4vw,170px);font-weight:900;letter-spacing:-.06em;line-height:.86;outline:none;overflow-wrap:anywhere}
+.projet p{font-size:clamp(18px,1.7vw,23px);line-height:1.45;max-width:34ch;margin-top:26px;font-weight:500}
+.projet img{width:min(520px,100%);height:auto;justify-self:center;animation:flotte 4.5s ease-in-out infinite alternate}
+.bouton.second,.bouton.second:hover{background:#0b0a241f;color:#0b0a24}
+[hidden]{display:none!important}
+#carreaux{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+@media(max-width:760px){.grille{grid-template-columns:1fr 1fr}.bas{padding-bottom:84px;font-size:16px}.projet{grid-template-columns:1fr;align-content:center;padding-top:120px}.projet img{width:62%;grid-row:1}.trait{stroke-width:15}}
+</style></head>
+<body>
+<main id="accueil">
+  <div class="hero">
+    <h1 class="titre">DDChill</h1>
+    <svg class="trait" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M-30 250C260 60 420 330 330 520S560 800 800 470S1010 90 1260 250S1390 640 1640 560"/></svg>
+    <button class="tee" id="tee" aria-label="Faire sourire le tee"><img class="yeux" src="img/renard.webp" alt="" width="640" height="640"><img class="rit" src="img/renard-wink.webp" alt="" width="640" height="640"></button>
+    <div class="titre devant" aria-hidden="true"><span>DDCh</span>ill</div>
+    <div class="bas"><p>Joue. Coopère. Chill.<br><span class="compteurs" style="font-weight:400"></span></p><a class="bouton" href="https://discord.gg/ddchill">Rejoindre le Discord</a></div>
+  </div>
+  <p class="mots">Un espace pour les passionnés de DDRaceNetwork.</p>
+  <div class="grille" id="grille"><i class="forme" id="forme"></i></div>
+</main>
+<section class="projet" id="projet" hidden><div><h1 tabindex="-1" id="nom"></h1><p id="texte"></p><div class="boutons"><a class="bouton" id="lien"></a><button class="bouton second" id="retour">Retour</button></div></div><img id="objet" alt="" width="640" height="640"></section>
+<canvas id="carreaux" aria-hidden="true"></canvas>
+<script src="commun.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const PAGES=[
+  {id:'stats',nom:'Stats KoG',img:'trophee',couleur:'#ffc44d',forme:'50%',texte:'Tape ton pseudo et retrouve tes points, tes maps terminées et tes difficultés.',lien:'/#kogStats',bouton:'Chercher un joueur'},
+  {id:'joueurs',nom:'Joueurs',img:'ours-happy',couleur:'#4fe0a6',forme:'22%',texte:'La liste des membres de DDChill. Ajoute ton profil pour y apparaître.',lien:'/#joueurs',bouton:'Voir les joueurs'},
+  {id:'programme',nom:'Programme',img:'drapeau',couleur:'#f3f2fa',forme:'50% 50% 12% 12%',texte:'Sessions DDNet, challenges communautaires et soirées vocal. Les dates sont annoncées sur Discord.',lien:'/#programme',bouton:'Voir le programme'},
+  {id:'propositions',nom:'Propositions',img:'bulle',couleur:'#a9a2ff',forme:'50% 50% 50% 8%',texte:"Tu as une idée d'activité ? Propose-la à la communauté.",lien:'/#events',bouton:'Proposer une idée'},
+  {id:'fondateurs',nom:'Fondateurs',img:'couronne',couleur:'#ffab8a',forme:'12% 50%',texte:'Heizuri et Shengai ont fondé le serveur Discord et la team DDChill.',lien:DISCORD,bouton:'Les retrouver sur Discord'},
+  {id:'nova',nom:'Nova Client',img:'touche',couleur:'#8fd2ff',forme:'14%',texte:"Notre partenaire : un client DDNet proposant de nombreuses options d'input personnalisables.",lien:NOVA,bouton:'Discord Nova Client'}
+];
+const forme=$('forme');
+function placer(b,p){
+  const im=b.querySelector('img'),c=im.offsetWidth*1.02;
+  // Première apparition : sur place, sans traverser la grille.
+  if(forme.style.opacity!=='1'){forme.style.transition='opacity .25s';}else forme.style.transition='';
+  Object.assign(forme.style,{opacity:'1',width:c+'px',height:c+'px',background:p.couleur,borderRadius:p.forme,transform:`translate(${im.offsetLeft+im.offsetWidth/2-c/2}px,${im.offsetTop+im.offsetHeight/2-c/2}px)`});
+}
+for(const p of PAGES){
+  const b=document.createElement('button');b.innerHTML=`<img src="img/${p.img}.webp" alt="" width="640" height="640">${p.nom}`;
+  b.onpointerenter=e=>{if(e.pointerType!=='touch')placer(b,p);};b.onfocus=()=>placer(b,p);
+  b.onclick=()=>location.hash=p.id;$('grille').append(b);
+}
+$('grille').onpointerleave=()=>forme.style.opacity='0';
+$('retour').onclick=()=>location.hash='';
+$('tee').onclick=e=>{if(!calme)e.currentTarget.animate([{translate:'0 0'},{translate:'0 -14%',offset:.45},{translate:'0 0'}],{duration:520,easing:'cubic-bezier(.3,0,.4,1)'});};
+
+// Les carreaux couvrent l'écran, on change de page une fois tout caché, puis ils repartent.
+const toile=$('carreaux'),x=toile.getContext('2d');
+async function transition(couleur,changer){
+  if(calme)return changer();
+  toile.width=innerWidth;toile.height=innerHeight;
+  const c=Math.max(44,Math.round(innerWidth/20)),cols=Math.ceil(innerWidth/c),n=cols*Math.ceil(innerHeight/c);
+  const ordre=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ordre[i],ordre[j]]=[ordre[j],ordre[i]];}
+  x.fillStyle=couleur;
+  const phase=poser=>new Promise(fin=>{const t0=performance.now();let fait=0;(function pas(t){
+    const but=Math.min(n,Math.ceil(n*Math.max(0,t-t0)/300));
+    for(;fait<but;fait++){const k=ordre[fait],X=k%cols*c,Y=Math.floor(k/cols)*c;poser?x.fillRect(X,Y,c+1,c+1):x.clearRect(X,Y,c+1,c+1);}
+    fait<n?requestAnimationFrame(pas):fin();})(t0);});
+  await phase(true);changer();await new Promise(r=>setTimeout(r,60));await phase(false);x.clearRect(0,0,toile.width,toile.height);
+}
+let affiche='',retourY=0,occupe=false;
+async function route(){
+  const p=PAGES.find(q=>q.id===location.hash.slice(1)),id=p?p.id:'';
+  if(occupe||id===affiche)return;
+  occupe=true;if(p&&!affiche)retourY=scrollY;
+  await transition(p?p.couleur:'#f06cc9',()=>{
+    $('accueil').hidden=!!p;$('projet').hidden=!p;document.body.style.setProperty('--page',p?p.couleur:'#f06cc9');
+    if(p){$('nom').textContent=p.nom;$('texte').textContent=p.texte;$('objet').src=`img/${p.img}.webp`;$('lien').href=p.lien;$('lien').textContent=p.bouton;scrollTo(0,0);$('nom').focus({preventScroll:true});}
+    else scrollTo(0,retourY);
+  });
+  affiche=id;occupe=false;route(); // l'adresse a pu changer pendant la transition
+}
+addEventListener('hashchange',route);route();
+</script>
+</body></html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DDChill, version 4 : les canettes</title>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap"><link rel="stylesheet" href="commun.css">
+<style>
+:root{--encre:#0b0a24;--gris:#55527a;--tete:#ecebf3}
+body{background:#ecebf3}
+.bouton.second{background:#0b0a2414;color:#0b0a24}.bouton.second:hover{background:#0b0a2426}
+canvas.scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main section{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px clamp(20px,7vw,120px)}
+main section:nth-of-type(odd):not(:first-of-type){align-items:flex-end}
+h1{font-size:clamp(76px,17vw,280px);font-weight:750;letter-spacing:-.06em;line-height:.82}
+.intro{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;margin-top:36px}.intro p{max-width:40ch}
+.intro .boutons{margin:0}
+.fiche{width:min(400px,40vw)}
+.fiche h2{font-size:clamp(34px,5vw,68px);margin-bottom:14px}.fiche>p{color:var(--gris);margin-bottom:20px}
+dl{margin:0 0 22px;border-top:8px solid}
+dl div{display:flex;justify-content:space-between;gap:20px;padding:8px 0;border-bottom:1px solid #0b0a2438}
+dd{margin:0;font-weight:600;text-align:right}
+main .caisse{align-items:center!important}
+.ticket{width:min(380px,100%);padding:30px 26px 40px;background:#fff;rotate:-1.5deg;filter:drop-shadow(0 24px 40px #0b0a2426);
+  --d:12px;mask:conic-gradient(from -45deg at 50% calc(100% - var(--d)*0),#000 90deg,transparent 0) 0 100%/calc(var(--d)*2) var(--d) repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - var(--d) + 1px) no-repeat}
+.ticket h2{font-size:34px}
+.ticket ul{list-style:none;margin:18px 0;padding:14px 0;border-block:2px dashed #0b0a2440;min-height:60px}
+.ticket li,.total{display:flex;justify-content:space-between;gap:16px}.total{font-weight:650;font-size:20px;margin-bottom:20px}
+.ticket .bouton{width:100%}
+.ticket small{display:block;margin-top:16px;color:var(--gris);font-size:14px;text-align:center}
+@media(max-width:760px){main section{padding:110px 20px 84px;justify-content:flex-end}main section:first-of-type{justify-content:flex-end}.fiche{width:100%}.fiche h2{margin-bottom:6px}.fiche>p{margin-bottom:12px;font-size:15px}dl{margin-bottom:14px;font-size:15px}dl div{padding:5px 0}main .caisse{justify-content:center}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="page"><section><h1>DDChill</h1><div class="intro"><p>À consommer entre joueurs de DDRaceNetwork. Joue, coopère, et surtout, chill.</p><div class="boutons"><a class="bouton" href="https://discord.gg/ddchill">Rejoindre le Discord</a></div></div><p class="compteurs" style="margin-top:14px"></p></section></main>
+<script src="commun.js"></script>
+<script>
+const PRODUITS=[
+  {nom:'Sessions DDNet',court:'Sessions',tee:'renard-happy',forme:'canette',couleur:'#c01a92',texte:'Des moments pour découvrir des maps, jouer ensemble et progresser en équipe.',infos:{Contient:'Maps',Partage:'En équipe',Date:'Sur Discord',Prix:'Gratuit'}},
+  {nom:'Challenges',court:'Challenges',tee:'ours-wink',forme:'canette',couleur:'#12805c',texte:'Des défis communautaires pour essayer de nouveaux parcours et partager tes réussites.',infos:{Contient:'Défis',Partage:'À plusieurs',Date:'Sur Discord',Prix:'Gratuit'}},
+  {nom:'Chill & vocal',court:'Chill',tee:'renard-gris-happy',forme:'canette',couleur:'#4a4785',texte:"Un moment pour discuter, échanger autour du jeu et rencontrer d'autres joueurs.",infos:{Contient:'Discussion',Partage:'En vocal',Date:'Sur Discord',Prix:'Gratuit'}},
+  {nom:'Nova Client',court:'Nova',tee:'touche',forme:'boite',couleur:'#4b3fb0',texte:"Notre partenaire : un client DDNet proposant de nombreuses options d'input personnalisables.",infos:{Contient:'Client DDNet',Options:'Input',Infos:'Discord Nova'},lien:NOVA}
+];
+const page=document.getElementById('page'),choisis=new Set();
+PRODUITS.forEach((p,i)=>{
+  const s=document.createElement('section');
+  s.innerHTML=`<div class="fiche"><h2>${p.nom.replace('&','&amp;')}</h2><p>${p.texte}</p><dl>${Object.entries(p.infos).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${p.lien?`<a class="bouton second" href="${p.lien}">Discord Nova Client</a>`:'<button class="bouton" aria-pressed="false">Ajouter au ticket</button>'}</div>`;
+  const b=s.querySelector('button');
+  if(b)b.onclick=()=>{const mis=!choisis.delete(i);if(mis)choisis.add(i);b.setAttribute('aria-pressed',mis);b.textContent=mis?'Retirer du ticket':'Ajouter au ticket';b.classList.toggle('second',mis);ticket();window.dispatchEvent(new CustomEvent('choix',{detail:i}));};
+  page.append(s);
+});
+page.insertAdjacentHTML('beforeend',`<section class="caisse"><div class="ticket"><h2>Ton ticket</h2><ul id="lignes" aria-live="polite"></ul><div class="total"><span>Total</span><span>0 €</span></div><a class="bouton" href="${DISCORD}">Passer sur Discord</a><small>Servi par Heizuri et Shengai, fondateurs</small></div></section>`);
+function ticket(){document.getElementById('lignes').innerHTML=[...choisis].sort().map(i=>`<li><span>${PRODUITS[i].nom.replace('&','&amp;')}</span><span>Gratuit</span></li>`).join('')||'<li>Rien pour l’instant. Remonte choisir une canette.</li>';}
+ticket();
+</script>
+<script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+await Promise.all(['500','700'].map(g=>document.fonts.load(g+' 40px Rubik'))).catch(()=>{}); // avant de dessiner les étiquettes
+const charge=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
+const images=await Promise.all(PRODUITS.map(p=>charge(`img/${p.tee}.webp`)));
+const rendu=new T.WebGLRenderer({antialias:true,alpha:true});rendu.domElement.className='scene';document.body.prepend(rendu.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1,.1,60);camera.position.z=10;
+const pm=new T.PMREMGenerator(rendu);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.75;pm.dispose();
+const lampe=new T.DirectionalLight('#fff',1.5);lampe.position.set(-4,6,6);scene.add(lampe);
+
+function etiquette(p,img,l,h){
+  const c=document.createElement('canvas');c.width=l;c.height=h;const x=c.getContext('2d'),faces=p.forme==='canette'?2:1,w=l/faces;
+  x.fillStyle=p.couleur;x.fillRect(0,0,l,h);
+  for(let f=0;f<faces;f++){
+    const m=f*w+w/2,g=p.forme==='canette'?w*.23:w*.1,G=f*w+g,L=w-2*g;
+    // Rond clair derrière le tee, nom en grand, puis les infos.
+    x.fillStyle='#ffffff26';x.beginPath();x.arc(m,h*.3,w*.27,0,7);x.fill();
+    if(img)x.drawImage(img,m-w*.31,h*.3-w*.31,w*.62,w*.62);
+    x.fillStyle='#fff';x.textAlign='center';let t=w*.16;do{x.font=`700 ${t}px Rubik,sans-serif`;t-=2;}while(x.measureText(p.court).width>L*1.12);
+    x.fillText(p.court,m,h*.675);
+    x.font=`500 ${w*.048}px Rubik,sans-serif`;
+    Object.entries(p.infos).slice(0,3).forEach(([k,v],n)=>{const y=h*(.755+n*.055);x.textAlign='left';x.fillText(k,G,y);x.textAlign='right';x.fillText(v,G+L,y);x.globalAlpha=.4;x.fillRect(G,y+h*.014,L,1.5);x.globalAlpha=1;});
+    x.textAlign='center';x.font=`500 ${w*.042}px Rubik,sans-serif`;x.fillText(p.lien?'Partenaire':'DDChill',m,h*.955);
+  }
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t;
+}
+function emballage(p,img){
+  if(p.forme==='boite'){const t=new T.MeshStandardMaterial({map:etiquette(p,img,900,1240),roughness:.55}),u=new T.MeshStandardMaterial({color:'#1e1c47',roughness:.55});return new T.Mesh(new T.BoxGeometry(1.6,2.2,.6),[u,u,u,u,t,t]);}
+  const g=new T.Group(),metal=new T.MeshStandardMaterial({color:'#dcdee2',metalness:1,roughness:.24,side:T.DoubleSide});
+  const corps=new T.Mesh(new T.CylinderGeometry(.66,.66,2,72,1,true),new T.MeshStandardMaterial({map:etiquette(p,img,2048,988),roughness:.3,metalness:.25}));
+  corps.rotation.y=-Math.PI/2;g.add(corps); // une face devant, pas le raccord
+  for(const s of [1,-1]){const m=new T.Mesh(new T.LatheGeometry([[0,.15],[.46,.15],[.49,.22],[.53,.2],[.56,.14],[.66,0]].map(q=>new T.Vector2(...q)),72),metal);m.position.y=s;m.scale.y=s;g.add(m);}
+  const languette=new T.Mesh(new T.TorusGeometry(.12,.03,8,24),metal);languette.rotation.x=Math.PI/2;languette.position.set(0,1.18,.1);languette.scale.y=1.4;g.add(languette);
+  return g;
+}
+const objets=PRODUITS.map((p,i)=>{const o=emballage(p,images[i]);o.tourne=0;scene.add(o);return o;});
+addEventListener('choix',e=>objets[e.detail].elan=1); // un tour quand on l'ajoute
+const DEPART=[[.36,.4,.45],[.78,.12,-.35],[.5,-.52,.3],[.95,-.66,-.4]],DEPART_M=[[-.5,.36,.4],[.45,.42,-.35],[.02,.02,.2],[1.6,0,0]];
+const sections=[...document.querySelectorAll('main section')];
+function avancee(){for(let i=0;i<sections.length-1;i++){const r=sections[i].getBoundingClientRect();if(r.bottom>0)return i+borne(-r.top/r.height);}return sections.length-1;}
+let doux=avancee(),avant=0;
+function taille(){rendu.setPixelRatio(Math.min(devicePixelRatio,2));rendu.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+function image(ms){
+  requestAnimationFrame(image);
+  const dt=Math.min((ms-avant)/1000,.05);avant=ms;doux=calme?Math.round(avancee()):mix(doux,avancee(),1-Math.exp(-dt*6));
+  const dH=Math.tan(Math.PI/12)*10,dL=dH*camera.aspect,mobile=camera.aspect<.9,t=calme?0:ms/1000,debut=lisse(borne(1-doux));
+  objets.forEach((o,i)=>{
+    const e=doux-(i+1),d=(mobile?DEPART_M:DEPART)[i],cote=mobile?0:i%2?-.42:.4;
+    if(o.elan>0){o.elan=Math.max(0,o.elan-dt*.9);o.tourne=lisse(1-o.elan)*Math.PI*2;}
+    o.position.set(mix(cote,d[0],debut)*dL,mix((mobile?.4:0)+e*2.3,d[1]+(mobile?.1:0),debut)*dH+Math.sin(t*1.1+i*2)*.05,0);
+    o.rotation.set(.14*debut,mix(e*2.6+Math.sin(t*.6)*.12-Math.atan2(o.position.x,10),d[2]+Math.sin(t*.4+i)*.35,debut)+o.tourne,d[2]*debut);
+    o.scale.setScalar(mix(1.55,1,debut)*(mobile?.56:1));
+  });
+  rendu.render(scene,camera);
+}
+taille();addEventListener('resize',taille);requestAnimationFrame(image);
+</script>
+</body></html>

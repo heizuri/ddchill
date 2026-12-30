@@ -1,0 +1,87 @@
+/* Thème DDChill : couleurs prises dans la photo de profil. Le fond est son bleu nuit,
+   l'accent est le magenta du chat. Une seule police. */
+:root{
+  --bg:#0b0a24;--panel:#141233;--raised:#1e1c47;--line:#2b2959;
+  --ink:#f3f2fa;--muted:#a9a7cc;
+  --pink:#f06cc9;--rose:#c01a92;--green:#5fd08f;
+  --font:Rubik,system-ui,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.8,.3,1);
+  color-scheme:dark;
+}
+body{font-family:var(--font);font-size:16px;line-height:1.6}
+h1,h2,h3{font-weight:600;line-height:1.15;text-wrap:balance}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+::selection{background:var(--rose);color:#fff}
+
+/* En-tête */
+.nav{background:var(--bg);backdrop-filter:none;border-bottom:1px solid var(--line)}
+.nav-inner{min-height:72px}
+.brand{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.brand-pic{width:34px;height:34px;border-radius:0}
+#siteLanguage{background:transparent;border:0;color:var(--muted);font-size:14px;padding:8px 4px}
+#siteLanguage option{background:var(--panel);color:var(--ink)}
+
+/* Boutons */
+.btn,.nav-actions .btn{font-size:15px;font-weight:500;line-height:1.3;border:0;border-radius:10px;padding:12px 18px;transition:background .2s,color .2s,transform .2s var(--ease)}
+.nav-actions .btn{padding:10px 14px}
+.btn:hover{transform:none}
+.btn:active{transform:scale(.97)}
+.primary{background:var(--rose);box-shadow:none}
+.primary:hover{background:#d02aa1;box-shadow:none}
+.outline{background:var(--raised)}
+.outline:hover{background:var(--line)}
+.hero-actions .btn{padding:14px 20px}
+
+/* Accueil */
+.hero{padding:104px 0 72px}
+.hero h1{font-size:clamp(64px,10vw,128px);font-weight:700;line-height:1;letter-spacing:-.035em;margin:0 0 12px}
+.hero h2{font-size:clamp(19px,2vw,23px);font-weight:400;color:var(--muted);margin:0}
+.hero-about{margin-top:32px}
+.hero .hero-about p{max-width:58ch;margin:0 0 24px;color:#d3d2e6}
+
+/* Sections */
+.section h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;margin:0 0 8px}
+.section-intro,.section-head p{color:var(--muted);max-width:60ch;margin:0 0 32px}
+.card{background:var(--panel);border:0;border-radius:14px;padding:28px}
+.card:hover{transform:none;box-shadow:none}
+.card h3{font-size:19px;margin:0 0 6px}
+.card p{font-size:15px;margin:0;line-height:1.55}
+.logo{background:var(--raised);border-radius:12px;box-shadow:none;color:var(--ink);font-weight:600}
+.tag{border:0;background:none;padding:0;font-size:15px;font-weight:400;letter-spacing:0;color:var(--muted)}
+
+
+/* Programme : trois colonnes séparées par un trait, sans boîtes */
+
+/* Joueurs */
+.player-table th{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}
+.player-table th,.player-table td{padding:13px 0}
+.player-table tbody tr{transition:background .2s}
+.player-table tbody tr:hover{background:var(--raised)}
+.level-badge{border:0;padding:0;font-size:15px;font-weight:500}
+.player-empty{font-size:15px;margin:20px 0 0!important}
+#monEtat{margin:16px 0 0;color:var(--pink)}
+.player-controls{margin-top:24px}
+.notice{color:var(--muted);font-size:14px}
+
+/* Formulaires et fenêtres */
+label{font-size:14px;font-weight:500}
+input,select,textarea,#playerLevel,#events input:not([type=checkbox],[type=radio]),#events textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .2s}
+#siteLanguage:hover{color:var(--ink)}
+input:hover,select:hover,textarea:hover,#events input:not([type=checkbox],[type=radio]):hover,#events textarea:hover{border-color:#4a4785}
+input::placeholder{color:#8583ab}
+.consent input{accent-color:var(--rose)}
+#saveProfile{margin-top:18px}
+dialog{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px #0009}
+dialog::backdrop{background:#060514cc;backdrop-filter:none}
+.dialog-title{font-size:25px;letter-spacing:-.02em;margin:0 0 8px}
+.toast{background:var(--raised);border:0;border-radius:10px;box-shadow:0 10px 30px #0008}
+.footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:none}
+.animation-toggle{font-size:14px}
+.animation-toggle:hover{color:var(--ink)}
+
+@media(max-width:680px){
+  .hero{padding:52px 0 48px}
+  .hero-about{margin-top:28px}
+  .nav-actions .btn{font-size:14px}
+  .card{padding:20px}
+}

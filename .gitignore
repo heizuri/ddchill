@@ -3,3 +3,6 @@ node_modules/
 *.log
 .env
 .env.*
+bot/.jeton
+tools/.salon
+bot/historique.csv

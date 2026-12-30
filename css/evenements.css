@@ -1,0 +1,62 @@
+/* Page Événements : le formulaire à gauche et les idées du visiteur à droite (js/propositions.js). */
+.idees{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+#eventForm{display:grid;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px}
+#eventForm [hidden],.idees [hidden]{display:none!important}
+#events label,#events legend{display:block;margin:0 0 8px;padding:0;font-size:15px;font-weight:500;color:var(--ink)}
+#events input:not([type=checkbox],[type=radio]),#events textarea{display:block;width:100%;margin:0;font:inherit;color:var(--ink)}
+#events textarea{min-height:120px;resize:vertical}
+
+/* Type d'idée : trois boutons, un seul choisi. */
+#events fieldset{border:0;margin:0;padding:0;min-width:0}
+.choix{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+#events .choix label{position:relative;display:grid;place-items:center;margin:0;padding:10px 6px;border-radius:9px;text-align:center;line-height:1.25;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+#events .choix label:hover{color:var(--ink)}
+#events .choix label:has(:checked){background:var(--rose);color:#fff}
+.choix label:has(:focus-visible){outline:2px solid var(--pink);outline-offset:2px}
+
+.avec-compte{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#eventCompte{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+/* Images : le vrai champ est caché, son étiquette sert de bouton. */
+#events #eventImages{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+#events .ajout-image{display:grid;place-items:center;margin:0;padding:14px;border:1px dashed #5a5390;border-radius:10px;color:var(--muted);cursor:pointer;transition:border-color .2s,color .2s}
+#events .ajout-image:hover{border-color:var(--pink);color:var(--ink)}
+.ajout-image:has(+:focus-visible){outline:2px solid var(--pink);outline-offset:2px}
+#eventNbImages{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+#eventApercus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 10px}
+#eventApercus:empty{display:none}
+#eventApercus li{position:relative;aspect-ratio:1}
+#eventApercus img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+#eventApercus button{position:absolute;top:5px;inset-inline-end:5px;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#0c0918d9;color:#fff;font-size:18px;line-height:1}
+#eventApercus button:hover{background:var(--rose)}
+#events .aide{margin:8px 0 0;color:var(--muted);font-size:13px}
+@media(hover:none){#events .aide{display:none}}
+#eventAuteur{margin:0;color:var(--muted);font-size:15px}
+#eventAuteur bdi{color:var(--ink);font-weight:500}
+#events .consent{display:flex;align-items:flex-start;gap:10px;margin:0;font-weight:400;color:var(--muted);line-height:1.45;cursor:pointer}
+.consent input{flex:none;width:18px;height:18px;margin:2px 0 0}
+#eventForm .btn{justify-content:center;width:100%;margin:0;padding:15px;font-size:16px}
+#eventSubmit:disabled{opacity:.55;cursor:default}
+#eventMessage{margin:0;color:var(--pink);font-size:15px}
+#eventMessage:empty{display:none}
+#eventMessage.ok{color:var(--green)}
+
+/* Mes idées */
+.mes-idees{display:flex;align-items:center;gap:8px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:18px}
+#nbMiennes{min-width:22px;padding:1px 7px;border-radius:11px;background:var(--raised);font-size:13px;text-align:center}
+#nbMiennes:empty{display:none}
+.idees ul{list-style:none;margin:0;padding:0}
+.idee{padding:20px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;animation:rise .5s var(--ease) both}
+.idee-haut{color:var(--pink);font-size:14px}
+.idee h4{margin:4px 0 4px;font-size:18px;font-weight:600;line-height:1.3}
+.idee p{margin:0;color:var(--muted);white-space:pre-wrap;line-height:1.5}
+.idee-bas{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;color:var(--muted)}
+.retirer{margin-inline-start:auto;padding:4px 0;border:0;background:none;color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.retirer:hover{color:var(--pink)}
+.vide{padding:28px 0;color:var(--muted)}
+
+@media(max-width:900px){.idees{grid-template-columns:minmax(0,1fr);gap:44px}}
+@media(max-width:680px){
+  #eventForm{padding:20px;gap:20px}
+  #events .choix label{font-size:14px;padding:10px 2px}
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Espace staff — DDChill</title>
+<link rel="icon" type="image/png" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/staff.css">
+</head>
+<body>
+<header><div class="cadre"><img src="/assets/logo.webp" alt="" width="34" height="34"><b>DDChill</b><span>Espace staff</span><a href="/#joueurs">Voir le site</a><button type="button" id="quitter" hidden>Se déconnecter</button></div></header>
+<main class="cadre">
+<form id="connexion" hidden>
+<h1>Espace staff</h1>
+<label for="code">Code du staff</label>
+<input id="code" type="password" required autocomplete="current-password">
+<button class="btn primary">Entrer</button>
+</form>
+<section id="espace" hidden>
+<h1>Inscriptions</h1>
+<div class="onglets" role="group" aria-label="Afficher">
+<button type="button" data-etat="attente">En attente <span></span></button><button type="button" data-etat="ok">Acceptés <span></span></button><button type="button" data-etat="refus">Refusés <span></span></button>
+</div>
+<ul id="liste"></ul>
+<p id="vide" hidden></p>
+</section>
+<p id="message" role="status"></p>
+</main>
+<script src="/js/backend.js"></script>
+<script src="/js/staff.js"></script>
+</body>
+</html>

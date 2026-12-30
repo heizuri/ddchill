@@ -1,1 +1,41 @@
-(()=>{function init(){const h=[...document.querySelectorAll('h3')].find(e=>e.textContent.trim()==='Heizuri');const section=h?.closest('section');const other=[...section?.querySelectorAll('h3')||[]].find(e=>e.textContent.trim()==='Shengai');if(h&&other){let grid=h.parentElement;while(grid&&!grid.contains(other))grid=grid.parentElement;if(grid&&grid!==section){const box=document.createElement('div');box.className='ddchill-team-groups';const roles=[['Fondateurs','Founders','Gründer','المؤسسون','Основатели',['Shengai','Heizuri']],['Co-fondateurs','Co-founders','Mitgründer','المؤسسون المشاركون','Сооснователи',['Noval','Rayden']]];roles.forEach((r,i)=>{const g=document.createElement('div');const t=document.createElement('h3');t.dataset.roleIndex=i;g.append(t);const row=document.createElement('div');for(const n of r[5]){const c=document.createElement('span');c.textContent=n;row.append(c)}g.append(row);box.append(g)});grid.replaceWith(box);function lang(){const k=({fr:0,en:1,de:2,ar:3,ru:4})[(document.documentElement.lang||'fr').slice(0,2)]??0;box.querySelectorAll('[data-role-index]').forEach(e=>e.textContent=roles[+e.dataset.roleIndex][k]);}lang();new MutationObserver(lang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});document.addEventListener('change',()=>queueMicrotask(lang));}}const marker=[...document.querySelectorAll('main *,body *')].find(e=>e.children.length===0&&e.textContent.trim().toLowerCase()==='the ddchill world');let card=marker;while(card&&card!==document.body&&(card.getBoundingClientRect().height<220||card.getBoundingClientRect().width<200))card=card.parentElement;if(!card||card===document.body){const img=[...document.images].filter(i=>i.getBoundingClientRect().width>200).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)[0];card=img?.parentElement;}if(!card||card===document.body)return;const bar=document.createElement('div');bar.id='heroDiscordCounts';bar.innerHTML='<span title="Discord members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg><b id="heroMembers">&#8212;</b></span><span title="Online"><i></i><b id="heroOnline">&#8212;</b></span>';card.parentElement.insertBefore(bar,card);async function refresh(){try{const r=await fetch('/api/discord');if(!r.ok)return;const d=await r.json();for(const [k,i] of [['members','heroMembers'],['online','heroOnline']])document.getElementById(i).textContent=Number.isFinite(d[k])?d[k]:'—';}catch{}}refresh();setInterval(refresh,60000);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();  
+(()=>{
+// Équipe : remplace la liste simple des fondateurs par des groupes traduits.
+const grid=document.querySelector('#fondateurs .founders');
+if(grid){
+  // Titres dans l'ordre fr, en, de, ar, ru.
+  const roles=[
+    {titles:['Fondateurs','Founders','Gründer','المؤسسون','Основатели'],names:['Shengai','Heizuri']},
+    {titles:['Co-fondateurs','Co-founders','Mitgründer','المؤسسون المشاركون','Сооснователи'],names:['Noval','Rayden']}
+  ];
+  const box=document.createElement('div');box.className='ddchill-team-groups';
+  const headings=roles.map(role=>{
+    const group=document.createElement('div'),title=document.createElement('h3'),row=document.createElement('div');
+    for(const name of role.names){const chip=document.createElement('span');chip.textContent=name;row.append(chip);}
+    group.append(title,row);box.append(group);return title;
+  });
+  grid.replaceWith(box);
+  const translate=()=>{const k=({fr:0,en:1,de:2,ar:3,ru:4})[document.documentElement.lang]??0;headings.forEach((h,i)=>h.textContent=roles[i].titles[k]);};
+  translate();
+  new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+}
+
+// Chiffres du serveur sur la carte d'invitation, lus sur l'invitation publique toutes les 60 secondes. Sans réponse, ils sont cachés.
+const bar=document.getElementById('heroDiscordCounts');
+if(bar){
+  bar.innerHTML='<span class="en-ligne"><b translate="no"></b><small>en ligne</small></span><span><b translate="no"></b><small>membres</small></span><span><b translate="no"></b><small>boosts</small></span>';
+  collectTexts(bar);
+  let invite=null;
+  const show=()=>{
+    const values=[invite?.approximate_presence_count,invite?.approximate_member_count,invite?.guild?.premium_subscription_count];
+    bar.hidden=!Number.isInteger(values[0])||!Number.isInteger(values[1]);
+    bar.querySelectorAll('b').forEach((b,i)=>{b.textContent=values[i]?.toLocaleString(siteLanguage)??'';b.parentElement.hidden=!values[i];});
+  };
+  const refresh=async()=>{try{const r=await fetch('https://discord.com/api/v10/invites/gegrQYrmt7?with_counts=true',{cache:'no-store'});if(!r.ok)throw Error();invite=await r.json();}catch{invite=null;}show();};
+  document.getElementById('siteLanguage').addEventListener('change',show);
+  refresh();setInterval(refresh,60000);
+}
+document.getElementById('copierInvitation').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('https://discord.gg/gegrQYrmt7');toast(tr('Lien copié. Envoie-le à un ami !'));}
+  catch{toast('discord.gg/gegrQYrmt7');}
+});
+})();

@@ -2,7 +2,7 @@
   "name": "ddchill-site",
   "private": true,
   "scripts": {
-    "dev": "npx serve .",
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/serve.ps1",
     "start": "npx serve ."
   }
 }
